@@ -1,0 +1,15 @@
+---
+import lockup from '../assets/logo/lockup-white.svg?url';
+import { site, services } from '../data/site';
+const { enquiry = true } = Astro.props;
+---
+{enquiry && <section class="enq" aria-labelledby="enq-h"><div class="wrap"><div><h2 id="enq-h">Discuss a tender or a project</h2><p>Send us the drawings, the bill of quantities or a short description of the work.</p></div><a class="btn" href="/contact/">Send an enquiry</a></div></section>}
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><img class="lk" src={lockup} alt="RK Group of Company. Where Innovation Meets Integrity." width="422" height="203" loading="lazy" /><p style="margin-top:18px;max-width:27em">Class 1 civil contractor and Super Grade electrical contractor for State and Central Government projects.</p></div>
+    <nav aria-label="Services"><h2>Services</h2><ul>{services.map(s => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}</ul></nav>
+    <nav aria-label="Company"><h2>Company</h2><ul><li><a href="/about/">About us</a></li><li><a href="/about/#leadership">Leadership</a></li><li><a href="/about/#licences">Licence grades</a></li><li><a href="/clients/">Clients</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+    <address><h2>Head office</h2><p>{site.address.street},<br />{site.address.city}, {site.address.pinText}</p><div style="margin-top:10px">{site.phones.map(p => <a href={`tel:${p.tel}`}>{p.label}</a>)}<a href={`mailto:${site.email}`}>{site.email}</a></div></address>
+  </div>
+  <div class="end"><span>© {new Date().getFullYear()} RK Group of Company</span><span>Photographs are illustrative.</span></div>
+</div></footer>

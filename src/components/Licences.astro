@@ -1,0 +1,13 @@
+---
+const rows = [['Super Grade', 'Low, medium, high and extra high voltage'], ['Class 1', 'Low, medium and high voltage, up to 33 kV'], ['Class 2', 'Low and medium voltage, up to 650 V'], ['Class 3', 'Low voltage, up to 250 V']];
+---
+<table class="lic"><caption class="vh">Electrical contractor licence grades in Karnataka</caption>
+  <thead><tr><th scope="col">Electrical licence grade</th><th scope="col">Installations covered</th></tr></thead>
+  <tbody>{rows.map(([g, v], i) => <tr class:list={[{ rk: i === 0 }]}><th scope="row">{g}{i === 0 && <span>Held by RK Group</span>}</th><td>{v}</td></tr>)}</tbody>
+</table>
+<p class="src">Source: <a href="https://www.legitquest.com/act/karnataka-licensing-of-electrical-contractors-special-wiring-permit-and-grant-of-certificates-and-permits-to-electrical-supervisors-and-wiremen-rules-2012/AB0B" target="_blank" rel="noopener">Karnataka contractor licensing rules, 2012, rule 11</a>.</p>
+<style>
+  .lic th, .lic td { padding: 15px 18px; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.4; } thead th { background: var(--deep); color: #fff; font-weight: 600; } tbody th { width: 42%; font-weight: 600; }
+  .rk th, .rk td { background: #fdf0d9; border-bottom: 2px solid var(--orange); font-weight: 600; } .rk span { display: block; font-weight: 400; font-size: .95rem; } .src { margin-top: 12px; font-size: .92rem; color: var(--grey); }
+  @media (max-width: 480px) { .lic th, .lic td { padding: 12px; } }
+</style>

@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro'; import Title from '../../components/Title.astro'; import Photo from '../../components/Photo.astro';
+import { services } from '../../data/site';
+---
+<Base title="Services | RK Group of Company" description="Power projects, solar PV, construction, electrical works, smart meters, CCTV and security, and manpower. Seven services from one contractor in Bangalore.">
+  <Title title="Services" intro="Civil, electrical, solar, security and manpower, available singly or as one turnkey contract." photo="civil-site" />
+  <section class="sec"><div class="wrap"><ul>{services.map(s => <li><a class="im" href={`/services/${s.slug}/`} tabindex="-1" aria-hidden="true"><Photo name={s.lead} sizes="(max-width: 760px) 100vw, 340px" /></a>
+    <div class="t"><h2><a href={`/services/${s.slug}/`}>{s.name}</a></h2><p>{s.intro}</p></div><ul class="ticks">{s.scope.map(x => <li>{x.title}</li>)}</ul></li>)}</ul></div></section>
+</Base>
+<style>
+  .wrap > ul > li { display: grid; grid-template-columns: 340px 1fr 1.15fr; gap: 24px clamp(24px, 3vw, 44px); padding: 28px 0; border-top: 1px solid var(--rule); } .wrap > ul > li:first-child { border-top: 2px solid var(--deep); } .im :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; } h2 { font-size: 1.5rem; } h2 a { text-decoration: none; } h2 a:hover { text-decoration: underline; } .t p { margin-top: 10px; color: var(--grey); } .ticks li:first-child { border-top: 0; padding-top: 2px; } .ticks li:first-child::before { top: .42em; }
+  @media (max-width: 1000px) { .wrap > ul > li { grid-template-columns: 280px 1fr; } .ticks { grid-column: 2; } } @media (max-width: 700px) { .wrap > ul > li { grid-template-columns: 1fr; gap: 16px; } .ticks { grid-column: 1; } }
+</style>

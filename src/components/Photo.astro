@@ -1,0 +1,9 @@
+---
+import { Image } from 'astro:assets';
+interface Props { name: string; alt?: string; widths?: number[]; sizes?: string; eager?: boolean; class?: string; }
+const { name, alt = '', widths, sizes = '(max-width: 640px) 100vw, 420px', eager, class: cls } = Astro.props;
+const all = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.jpg', { eager: true });
+const src = all[`../assets/photos/${name}.jpg`].default;
+const w = (widths ?? [360, 640]).filter(x => x < src.width).concat(Math.min(src.width, Math.max(...(widths ?? [640])))).filter((x, i, a) => a.indexOf(x) === i);
+---
+<Image src={src} alt={alt} widths={w} sizes={sizes} format="webp" quality={95} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} class={cls} />

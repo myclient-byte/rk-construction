@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro'; import Title from '../components/Title.astro';
+import { clientGroups, clients } from '../data/site';
+const logos = import.meta.glob<{ default: ImageMetadata }>('../assets/clients/*.png', { eager: true });
+---
+<Base title="Clients | RK Group of Company" description="KPTCL, BESCOM, BWSSB, BDA, Namma Metro, CPWD, KIADB, BHEL, ISRO and other public bodies on the RK Group client list, by sector.">
+  <Title title="Our clients" intro={`${clients.length} State and Central Government bodies and undertakings, alongside private organisations.`} photo="street-night" />
+  <div class="sec"><div class="wrap">{clientGroups.map(g => <section><h2>{g.title}</h2><ul>{g.items.map(c => <li><span><Image src={logos[`../assets/clients/${c.id}.png`].default} alt="" widths={[120, 240, 360]} sizes="120px" format="png" loading="lazy" /></span><div><h3>{c.short}</h3><p>{c.name}</p></div></li>)}</ul></section>)}
+    <p class="muted" style="font-size:.95rem">Names and logos belong to their respective organisations.</p></div></div>
+</Base>
+<style>
+  section { margin-bottom: clamp(36px, 4vw, 56px); } h2 { padding-bottom: 12px; border-bottom: 3px solid var(--orange); font-size: 1.5rem; } ul { display: grid; grid-template-columns: repeat(3, 1fr); border-left: 1px solid var(--rule); } li { display: grid; grid-template-columns: 104px 1fr; gap: 18px; align-items: center; min-height: 132px; padding: 16px 18px; border: 1px solid var(--rule); border-width: 0 1px 1px 0; } li span { display: grid; place-items: center; } li :global(img) { width: auto; height: auto; max-width: 104px; max-height: 88px; } li p { font-size: .97rem; line-height: 1.4; color: var(--grey); margin-top: 2px; }
+  @media (max-width: 1040px) { ul { grid-template-columns: 1fr 1fr; } } @media (max-width: 680px) { ul { grid-template-columns: 1fr; } li { grid-template-columns: 88px 1fr; min-height: 108px; padding: 12px; } li :global(img) { max-width: 88px; max-height: 76px; } }
+</style>

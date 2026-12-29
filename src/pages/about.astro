@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro'; import Title from '../components/Title.astro'; import Licences from '../components/Licences.astro';
+import rahul from '../assets/people/rahul.jpg'; import kruthika from '../assets/people/kruthika.jpg';
+import { people, mission, vision, values, reasons } from '../data/site';
+const face = { rahul, kruthika } as Record<string, ImageMetadata>;
+const nav = [['overview', 'Company overview'], ['mission', 'Mission and vision'], ['values', 'Core values'], ['leadership', 'Leadership'], ['licences', 'Licence grades'], ['why', 'Why choose us']];
+---
+<Base title="About us | RK Group of Company" description="Founded in 2020 in Bangalore. A Government-approved Class 1 and Super Grade contractor led by Rahul, Managing Director, and Kruthika, CEO.">
+  <Title title="About us" intro="Where Innovation Meets Integrity" photo="city" />
+  <div class="wrap page">
+    <nav class="side" aria-label="On this page"><ul>{nav.map(([h, t]) => <li><a href={`#${h}`}>{t}</a></li>)}</ul></nav>
+    <div class="body">
+      <section id="overview"><h2>Company overview</h2>
+        <p class="big">Founded in 2020, RK Group of Company is a Government-approved Class 1 and Super Grade contractor, providing specialised services in civil construction, electrical infrastructure, technical manpower deployment and surveillance systems.</p>
+        <p>We are committed to building high-quality infrastructure that supports the nation’s growth. We have delivered turnkey projects across State and Central Government sectors, as well as for private organisations, with a strong track record of timely delivery, safety and performance.</p></section>
+      <section id="mission"><h2>Mission and vision</h2><div class="mv"><div class="m"><h3>Mission</h3><ul>{mission.map(m => <li>{m}</li>)}</ul></div><div class="v"><h3>Vision</h3><p>{vision}</p></div></div></section>
+      <section id="values"><h2>Core values</h2><table><tbody>{values.map(v => <tr><th scope="row">{v.t}</th><td>{v.d}</td></tr>)}</tbody></table></section>
+      <section id="leadership"><h2>Leadership</h2>{people.map(p => <article id={p.id}><Image src={face[p.id]} alt={`Portrait of ${p.name}, ${p.role}`} widths={[260, 520]} sizes="260px" format="webp" quality={95} /><div><h3>{p.name}</h3><p class="r"><b>{p.role}</b><br />{p.study}</p>{p.message.map(m => <p>{m}</p>)}</div></article>)}</section>
+      <section id="licences"><h2>Licence grades</h2><p style="margin-bottom:18px">RK Group is a Class 1 contractor for civil works and a Super Grade contractor for electrical works. The table shows what each electrical grade covers in Karnataka.</p><Licences /></section>
+      <section id="why"><h2>Why choose RK Group of Company?</h2><ul class="ticks">{reasons.map(r => <li>{r}</li>)}</ul></section>
+    </div>
+  </div>
+</Base>
+<style>
+  .page { display: grid; grid-template-columns: 250px 1fr; gap: clamp(32px, 5vw, 76px); align-items: start; padding-block: clamp(40px, 5vw, 72px); } .side { position: sticky; top: 112px; } .side ul { border-top: 4px solid var(--orange); } .side a { display: block; padding: 13px 14px; border: 1px solid var(--rule); border-top: 0; color: var(--ink); text-decoration: none; } .side a:hover { background: var(--wash); color: var(--blue); }
+  .body section + section { margin-top: clamp(40px, 5vw, 68px); } .body h2 { margin-bottom: 18px; } .body p + p { margin-top: 14px; }
+  .mv { display: grid; grid-template-columns: 1.15fr 1fr; color: #fff; } .mv > div { padding: 30px; } .mv h3 { color: inherit; font-size: 1.35rem; margin-bottom: 12px; } .m { background: var(--orange); color: var(--deep); } .m li { padding: 10px 0; border-top: 1px solid rgb(10 42 102 / .35); font-weight: 600; line-height: 1.4; } .v { background: var(--blue); } .v p { font-size: 1.2rem; line-height: 1.5; }
+  table { border-top: 2px solid var(--deep); } th, td { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--rule); vertical-align: top; } #values th { width: 32%; font-weight: 700; color: var(--deep); }
+  article { display: grid; grid-template-columns: 260px 1fr; gap: 32px; padding: 28px 0; border-top: 1px solid var(--rule); scroll-margin-top: 100px; } article :global(img) { width: 260px; aspect-ratio: 3 / 3.9; object-fit: cover; } article h3 { font-size: 1.5rem; } article .r { margin: 4px 0 16px; color: var(--grey); } article .r b { color: var(--ink); }
+  @media (max-width: 960px) { .page { grid-template-columns: 1fr; } .side { display: none; } } @media (max-width: 640px) { .mv, article { grid-template-columns: 1fr; } .mv > div { padding: 24px 20px; } }
+</style>

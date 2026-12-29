@@ -1,0 +1,32 @@
+---
+import logo from '../assets/logo/h-navy.svg?url';
+import { site, services } from '../data/site';
+const at = Astro.url.pathname, cur = (h: string) => (h === '/' ? at === '/' : at.startsWith(h)) ? 'page' : undefined;
+---
+<div class="util"><div class="wrap">
+  <span class="c">Class 1 Civil Contractor and Super Grade Electrical Contractor</span>
+  <span class="r">{site.phones.map(p => <a href={`tel:${p.tel}`}>{p.label}</a>)}<a class="m" href={`mailto:${site.email}`}>{site.email}</a></span>
+</div></div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><img src={logo} alt="RK Group of Company, home" width="264" height="44" /></a>
+  <nav aria-label="Main"><ul class="nav">
+    <li><a href="/" aria-current={cur('/')}>Home</a></li>
+    <li><a href="/about/" aria-current={cur('/about/')}>About us</a></li>
+    <li><a href="/services/" aria-current={cur('/services/')}>Services<svg width="10" height="7" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" /></svg></a>
+      <ul class="drop">{services.map(s => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}</ul></li>
+    <li><a href="/clients/" aria-current={cur('/clients/')}>Clients</a></li>
+    <li><a href="/contact/" aria-current={cur('/contact/')}>Contact</a></li>
+  </ul></nav>
+  <a class="btn" href="/contact/">Send an enquiry</a>
+  <button class="mb" type="button" aria-haspopup="dialog" aria-controls="sheet">Menu<svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M0 2h22M0 8h22M0 14h22" stroke="currentColor" stroke-width="2.4" /></svg></button>
+</div></header>
+<dialog class="sheet" id="sheet" aria-label="Menu"><div class="in">
+  <div class="hd"><img src={logo} alt="" width="200" height="34" /><button class="mb" style="display:inline-flex" type="button" data-close>Close</button></div>
+  <nav aria-label="Menu"><a href="/">Home</a><a href="/about/">About us</a><a href="/services/">Services</a><div class="sub">{services.map(s => <a href={`/services/${s.slug}/`}>{s.name}</a>)}</div><a href="/clients/">Clients</a><a href="/contact/">Contact</a></nav>
+  <a class="btn" href={`tel:${site.phones[0].tel}`}>Call {site.phones[0].label}</a>
+</div></dialog>
+<script>
+  const d = document.getElementById('sheet') as HTMLDialogElement;
+  document.querySelector('.top .mb')!.addEventListener('click', () => d.showModal());
+  d.addEventListener('click', e => { const t = e.target as HTMLElement; if (t === d || t.closest('[data-close],a')) d.close(); });
+</script>
